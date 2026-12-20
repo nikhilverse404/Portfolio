@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-export function Section({ id, eyebrow, title, description, children, className = "" }) {
+export function Section({ id, eyebrow, title, subtitle, description, children, className = "" }) {
   return (
     <section id={id} className={`section-wrap scroll-mt-24 ${className}`}>
       <motion.div
@@ -12,6 +12,7 @@ export function Section({ id, eyebrow, title, description, children, className =
       >
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2>{title}</h2>
+        {subtitle && <p className="section-subtitle">{subtitle}</p>}
         {description && <p className="section-description">{description}</p>}
       </motion.div>
       {children}

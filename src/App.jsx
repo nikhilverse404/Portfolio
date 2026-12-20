@@ -149,9 +149,15 @@ function App() {
           </div>
         </Section>
 
-        <Section id="github" eyebrow="GitHub" title="A window into my GitHub." description="Recent public repositories from @nikhilverse404 on GitHub.">
+        <Section
+          id="github"
+          className="github-section"
+          eyebrow="GitHub"
+          title="A window into my GitHub."
+          subtitle="Where ideas turn into code."
+          description="A space for my projects, experiments, and little discoveries along the way. Every commit is another step in learning, building, and getting better."
+        >
           <GitHub />
-          <a className="text-link github-link" href={profile.github} target="_blank" rel="noreferrer">Visit my GitHub profile <ArrowUpRight size={15} /></a>
         </Section>
 
         <Section id="journey" eyebrow="Journey" title="The journey so far." description="Not a finished story — just the milestones, lessons and next steps.">
