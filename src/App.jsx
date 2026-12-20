@@ -9,7 +9,7 @@ import Navbar from "./components/Navbar";
 import { Section } from "./components/Section";
 import Terminal from "./components/Terminal";
 import GitHub from "./components/GitHub";
-import Hero3D from "./components/Hero3D";
+import "./components/ascii-portrait";
 import JourneyTimeline from "./components/JourneyTimeline";
 import { profile, skills, projects, journey, articles } from "./data";
 
@@ -79,7 +79,7 @@ function App() {
 
           <motion.div className="hero-art" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}>
             <div className="art-glow" />
-            <Hero3D />
+            <ascii-portrait aria-label="Animated ASCII portrait of Nikhil Namdeo" />
             <div className="code-card card-top"><Code2 size={18} /><span>build()</span><b>↗</b></div>
             <div className="code-card card-bottom"><Braces size={17} /><span>ideas → reality</span></div>
             <div className="floating-chip chip-one">{"< / >"}</div>

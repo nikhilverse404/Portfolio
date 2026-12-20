@@ -59,7 +59,7 @@ To use a portrait:
 - The guestbook is currently a front-end preview. It does not save or publish messages. Connect Supabase, add server-side validation, moderation and rate limiting before enabling public submissions.
 - Blog cards are sample placeholders. Replace them with real MDX articles before presenting them as published posts.
 - Project cards describe starter project concepts. Update status, links and descriptions to match what you have actually built.
-- The 3D area is represented by lightweight CSS artwork in this first release. A Three.js scene can be added later if it improves the experience.
+- The hero uses the self-contained `src/components/ascii-portrait.js` animation. It pauses offscreen and shows a still portrait for visitors who prefer reduced motion.
 
 ## Production build
 
@@ -72,8 +72,7 @@ Deploy the generated `dist/` folder to Vercel or another static hosting provider
 
 ## Suggested next improvements
 
-1. Add your real portrait and social URLs.
+1. Verify your social URLs.
 2. Add screenshots and case studies for completed projects.
 3. Connect Supabase for a moderated guestbook.
 4. Publish genuine technical notes with MDX.
-5. Add a lightweight 3D scene only after the core site is polished.
