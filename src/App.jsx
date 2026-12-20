@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Instagram, Mail, MapPin,
-  Code2, GraduationCap, Lightbulb, Braces, ExternalLink, Send, Sparkles,
+  Code2, CodeXml, GraduationCap, Lightbulb, Braces, ExternalLink, Send, Sparkles,
   CheckCircle2, BookOpen, Menu, Globe2
 } from "lucide-react";
 import Navbar from "./components/Navbar";
 import { Section } from "./components/Section";
 import Terminal from "./components/Terminal";
 import GitHub from "./components/GitHub";
+import Skills from "./components/Skills";
 import "./components/ascii-portrait";
 import JourneyTimeline from "./components/JourneyTimeline";
+import "./components/About.css";
 import { profile, skills, projects, journey, articles } from "./data";
 
 const fadeUp = {
@@ -97,29 +99,52 @@ function App() {
         <Section id="about" eyebrow="About" title="Curiosity is where it starts." description="A little about the person behind the code.">
           <div className="about-grid">
             <div className="about-main">
-              <p className="large-copy">I'm a Computer Science and Engineering student interested in how technology can turn thoughtful ideas into useful experiences.</p>
-              <p className="body-copy">I enjoy learning by doing: exploring programming fundamentals, experimenting with web technologies, and breaking big problems into smaller steps. I'm at the beginning of my journey, and that's what makes every new build an opportunity to improve.</p>
-              <a className="text-link" href="#journey">Explore my journey <ArrowUpRight size={15} /></a>
+              <p className="large-copy">I'm Nikhil, a Computer Science and Engineering student who enjoys exploring the space between creativity and technology.</p>
+              <p className="body-copy">What started as curiosity about how websites work has grown into a genuine interest in building them. I spend my time experimenting with code, exploring new technologies, and figuring things out through trial and error. There's still a lot I want to learn, and that's one of the things I enjoy most about this journey.</p>
+              <div className="about-info-row" aria-label="Personal information">
+                <div className="about-info-item">
+                  <span className="about-info-icon" aria-hidden="true">
+                    <MapPin size={19} strokeWidth={1.65} />
+                  </span>
+                  <div className="about-info-text">
+                    <span className="about-info-label">Location</span>
+                    <span className="about-info-value">Jabalpur, India</span>
+                  </div>
+                </div>
+                <span className="about-info-divider" aria-hidden="true" />
+                <div className="about-info-item">
+                  <span className="about-info-icon" aria-hidden="true">
+                    <GraduationCap size={19} strokeWidth={1.65} />
+                  </span>
+                  <div className="about-info-text">
+                    <span className="about-info-label">Education</span>
+                    <span className="about-info-value">B.Tech CSE</span>
+                  </div>
+                </div>
+                <span className="about-info-divider" aria-hidden="true" />
+                <div className="about-info-item">
+                  <span className="about-info-icon" aria-hidden="true">
+                    <CodeXml size={19} strokeWidth={1.65} />
+                  </span>
+                  <div className="about-info-text">
+                    <span className="about-info-label">Current focus</span>
+                    <span className="about-info-value">Web Development</span>
+                  </div>
+                </div>
+              </div>
+              <a className="text-link about-journey-link" href="#journey">Explore my journey <ArrowUpRight size={15} /></a>
             </div>
             <div className="identity-grid">
-              <div className="identity-card"><GraduationCap /><span>01</span><h3>Student</h3><p>I believe every day is an opportunity to learn something new. Exploring computer science, understanding the fundamentals, and growing one step at a time.</p></div>
-              <div className="identity-card"><Code2 /><span>02</span><h3>Developer</h3><p>I enjoy turning ideas into something real. Experimenting with code, building meaningful projects, and learning through every line I write.</p></div>
-              <div className="identity-card"><Lightbulb /><span>03</span><h3>Explorer</h3><p>Curiosity keeps me moving forward. I love discovering new technologies, exploring different possibilities, and seeing what I can create with them.</p></div>
-              <div className="identity-card"><Braces /><span>04</span><h3>Problem Solver</h3><p>I see every challenge as a chance to understand something better. Breaking complex problems into smaller steps and finding thoughtful ways to solve them.</p></div>
+              <div className="identity-card"><GraduationCap /><span>01</span><h3>Student</h3><p>I like understanding why something works, even when the answer takes me beyond what's taught in the classroom.</p></div>
+              <div className="identity-card"><CodeXml /><span>02</span><h3>Developer</h3><p>There's something satisfying about seeing an idea that once existed in my head finally work on a screen.</p></div>
+              <div className="identity-card"><Lightbulb /><span>03</span><h3>Explorer</h3><p>Sometimes a random question leads me to a new technology, an unexpected experiment, or my next project.</p></div>
+              <div className="identity-card"><Braces /><span>04</span><h3>Problem Solver</h3><p>I enjoy taking complicated problems apart, understanding the smaller pieces, and gradually putting everything together.</p></div>
             </div>
           </div>
         </Section>
 
-        <Section id="skills" eyebrow="Skills" title="What I'm learning & using." description="A growing toolkit. The labels reflect my current learning stage, not a claim of mastery.">
-          <div className="skills-grid">
-            {skills.map((group, index) => (
-              <motion.div className="skill-card" key={group.group} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-                <div className="skill-number">0{index + 1}</div>
-                <h3>{group.group}</h3>
-                <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-              </motion.div>
-            ))}
-          </div>
+        <Section id="skills" eyebrow="Skills" title="What I'm learning & using." description="The languages, frameworks, and tools I use to bring ideas to life, along with a few I'm currently getting to know.">
+          <Skills />
         </Section>
 
         <Section id="projects" eyebrow="Projects" title="Ideas taking shape." description="A few projects and concepts I'm working on. Their status is shown honestly as they evolve.">
@@ -184,7 +209,7 @@ function App() {
 
         <Section id="guestbook" eyebrow="Guestbook" title="Leave a little note." description="A simple guestbook concept. Messages are not published or stored until a database and moderation are configured.">
           <div className="guestbook-box">
-            <div><span className="eyebrow">GUESTBOOK / 001</span><h3>Thanks for visiting.</h3><p className="body-copy">If something here sparked an idea, leave a short note. This form is currently a front-end preview.</p></div>
+            <div><span className="eyebrow">GUESTBOOK</span><h3>Thanks for visiting.</h3><p className="body-copy">If something here sparked an idea, leave a short note. This form is currently a front-end preview.</p></div>
             <form onSubmit={submitGuestbook} className="stack-form">
               <label>Your name<input value={guestName} onChange={(e) => setGuestName(e.target.value)} maxLength={40} required placeholder="What should I call you?" /></label>
               <label>Your message<textarea value={guestMessage} onChange={(e) => setGuestMessage(e.target.value)} maxLength={240} required placeholder="Leave a kind note or thought…" rows={3} /></label>
