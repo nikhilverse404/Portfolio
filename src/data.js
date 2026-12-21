@@ -61,31 +61,51 @@ export const projects = [
 export const journey = [
   {
     date: "The beginning",
-    title: "Started my CSE journey",
+    title: "Starting my CSE journey",
     description:
-      "Began my Bachelor of Technology journey in Computer Science and Engineering.",
-    state: "current",
+      "Stepping into Computer Science and Engineering was the beginning of a new chapter for me. I was curious about how technology worked and excited to discover what I could create with it.",
+    status: "completed",
+    link: null,
   },
   {
-    date: "Learning by building",
-    title: "Exploring programming",
+    date: "First lines of code",
+    title: "Writing my first programs",
     description:
-      "Working through programming fundamentals and learning how to approach problems step by step.",
-    state: "current",
+      "From printing my first Hello World to spending hours understanding why a few lines of code wouldn't work, I slowly started developing a programmer's mindset through C and C++.",
+    status: "completed",
+    link: null,
   },
   {
-    date: "First real projects",
-    title: "Turning ideas into applications",
+    date: "Discovering the web",
+    title: "Discovering web development",
     description:
-      "Experimenting with web development and building projects that solve practical problems.",
-    state: "next",
+      "Seeing something I wrote in a code editor come to life in a browser changed the way I looked at programming. That's when I started exploring HTML, CSS and JavaScript.",
+    status: "completed",
+    link: null,
   },
   {
-    date: "What's ahead",
+    date: "Real-world challenges",
+    title: "Exploring real-world problems",
+    description:
+      "Working on a random inspection assignment system idea for Smart India Hackathon introduced me to a different side of development, where teamwork, research and problem-solving come together.",
+    status: "completed",
+    link: null,
+  },
+  {
+    date: "Personal projects",
+    title: "Building my digital identity",
+    description:
+      "Creating this portfolio became a learning experience of its own. From experimenting with React to refining the smallest interactions, I discovered how much I enjoy combining design with development.",
+    status: "completed",
+    link: null,
+  },
+  {
+    date: "Present",
     title: "Growing as an engineer",
     description:
-      "Deepening my skills in software development, data structures, collaboration and product thinking.",
-    state: "next",
+      "Right now, I'm strengthening my programming fundamentals, exploring backend development and learning how to build more complete applications. There's still so much I want to discover.",
+    status: "current",
+    link: null,
   },
 ];
 

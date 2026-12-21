@@ -1,28 +1,40 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import "./JourneyTimeline.css";
 
 /**
- * Scroll-driven vertical timeline where the progress line and glowing indicator
- * move smoothly from milestone to milestone as the user scrolls through the section.
+ * Scroll-driven minimal vertical timeline.
+ * The mint-green progress line fills forward as the user scrolls down
+ * and reverses naturally when scrolling back up.
  */
 export default function JourneyTimeline({ items }) {
+  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef(null);
-  const markerRefs = useRef([]);
-  const [metrics, setMetrics] = useState({ start: 8, span: 0, stops: [] });
+  const nodeRefs = useRef([]);
+  const [metrics, setMetrics] = useState({ start: 10, span: 0, railX: 0, stops: [] });
   const [activeProgress, setActiveProgress] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 68%", "end 58%"],
+    offset: ["start 72%", "end 62%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 160,
+    stiffness: 150,
     damping: 26,
     restDelta: 0.001,
   });
 
-  useMotionValueEvent(smoothProgress, "change", (latest) => {
+  const lineScale = prefersReducedMotion ? scrollYProgress : smoothProgress;
+
+  useMotionValueEvent(lineScale, "change", (latest) => {
     setActiveProgress(latest);
   });
 
@@ -31,11 +43,14 @@ export default function JourneyTimeline({ items }) {
     if (!container) return undefined;
 
     const measure = () => {
-      const markers = markerRefs.current.filter(Boolean);
-      if (markers.length < 2) return;
+      const nodes = nodeRefs.current.filter(Boolean);
+      if (nodes.length === 0) return;
 
       const containerRect = container.getBoundingClientRect();
-      const centers = markers.map((el) => {
+      const firstRect = nodes[0].getBoundingClientRect();
+      const railX = firstRect.left - containerRect.left + firstRect.width / 2;
+
+      const centers = nodes.map((el) => {
         const rect = el.getBoundingClientRect();
         return rect.top - containerRect.top + rect.height / 2;
       });
@@ -45,7 +60,7 @@ export default function JourneyTimeline({ items }) {
       const span = Math.max(0, end - start);
       const stops = centers.map((c) => (span > 0 ? (c - start) / span : 0));
 
-      setMetrics({ start, span, stops });
+      setMetrics({ start, span, railX, stops });
     };
 
     measure();
@@ -59,64 +74,103 @@ export default function JourneyTimeline({ items }) {
     };
   }, [items.length]);
 
-  const tracerTop = useTransform(
-    smoothProgress,
-    [0, 1],
-    [metrics.start, metrics.start + metrics.span]
-  );
+  const endTop = metrics.start + metrics.span;
 
   return (
-    <div className="timeline" ref={containerRef}>
+    <div className="jrn-timeline" ref={containerRef}>
       {metrics.span > 0 && (
         <>
           <div
-            className="timeline-track-rail"
-            style={{ top: `${metrics.start}px`, height: `${metrics.span}px` }}
-            aria-hidden="true"
-          />
-          <motion.div
-            className="timeline-track-fill"
+            className="jrn-rail-base"
             style={{
+              left: `${metrics.railX}px`,
               top: `${metrics.start}px`,
               height: `${metrics.span}px`,
-              scaleY: smoothProgress,
             }}
             aria-hidden="true"
           />
           <motion.div
-            className="timeline-tracer"
-            style={{ top: tracerTop }}
+            className="jrn-rail-fill"
+            style={{
+              left: `${metrics.railX}px`,
+              top: `${metrics.start}px`,
+              height: `${metrics.span}px`,
+              scaleY: lineScale,
+            }}
             aria-hidden="true"
           />
         </>
       )}
 
+      {items.length > 0 && (
+        <div
+          className="jrn-rail-future"
+          style={{
+            left: `${metrics.railX}px`,
+            top: `${endTop + 8}px`,
+            height: "48px",
+          }}
+          aria-hidden="true"
+        />
+      )}
+
       {items.map((item, index) => {
+        const isCurrent = item.status === "current";
         const threshold = metrics.stops[index] ?? 0;
-        const isReached = activeProgress >= threshold - 0.02;
+        const isReached = isCurrent
+          ? activeProgress >= threshold - 0.04
+          : activeProgress >= threshold - 0.025;
 
         return (
-          <motion.div
-            className={`timeline-item ${isReached ? "is-reached" : ""}`}
-            key={item.title}
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.08 }}
+          <motion.article
+            key={`${item.date}-${item.title}`}
+            className={`jrn-item ${isReached ? "is-reached" : ""} ${
+              isCurrent ? "is-current" : ""
+            }`}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.22 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.5, delay: Math.min(index * 0.06, 0.24), ease: "easeOut" }
+            }
           >
-            <div
-              ref={(el) => { markerRefs.current[index] = el; }}
-              className={`timeline-marker ${isReached ? "current" : ""}`}
-            />
-            <div className="timeline-date">{item.date}</div>
-            <div className="timeline-copy">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+            <div className="jrn-date">{item.date}</div>
+
+            <div className="jrn-node-cell">
+              <span
+                ref={(el) => {
+                  nodeRefs.current[index] = el;
+                }}
+                className={`jrn-node ${isCurrent ? "is-current" : ""}`}
+                aria-hidden="true"
+              />
             </div>
-          </motion.div>
+
+            <div className="jrn-content">
+              <div className="jrn-title-row">
+                <h3 className="jrn-title">{item.title}</h3>
+                {isCurrent && <span className="jrn-badge">Currently here</span>}
+              </div>
+
+              <p className="jrn-description">{item.description}</p>
+
+              {item.link?.href && (
+                <a
+                  href={item.link.href}
+                  className="jrn-project-link"
+                  target={item.link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.link.href.startsWith("http") ? "noreferrer" : undefined}
+                >
+                  <span>{item.link.label || "View project"}</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              )}
+            </div>
+          </motion.article>
         );
       })}
     </div>
   );
 }
-

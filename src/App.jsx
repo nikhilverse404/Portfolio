@@ -185,7 +185,7 @@ function App() {
           <GitHub />
         </Section>
 
-        <Section id="journey" eyebrow="Journey" title="The journey so far." description="Not a finished story — just the milestones, lessons and next steps.">
+        <Section id="journey" eyebrow="Journey" title="The journey so far." description="The moments, experiments, and small victories that have shaped the developer I'm becoming.">
           <JourneyTimeline items={journey} />
         </Section>
 
