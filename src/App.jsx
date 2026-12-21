@@ -189,7 +189,7 @@ function App() {
           <JourneyTimeline items={journey} />
         </Section>
 
-        <Section id="terminal" eyebrow="Terminal" title="Explore through the terminal." description="A tiny command-line tour of this portfolio. Try typing help.">
+        <Section id="terminal" eyebrow="Terminal" title="Prefer the command line?" description="A little playground for the curious. Type a command or choose one below to explore my portfolio differently.">
           <Terminal />
         </Section>
 
